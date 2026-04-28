@@ -1,0 +1,22 @@
+# Mapeo C4 (Modelo_C4.dsl) -> módulos del prototipo incidentes_prototipo
+# Modelo de dominio (modelo.plantuml) -> enums_dominio.py, incidente.py (Incidente, Involucrado, Detalle),
+# caso.py, estudiante.py, usuario.py (Usuario y relación gestiona-caso no cableadas en main).
+
+# Contenedor Backend (componentes implementados en Python)
+# ctrlIncidentes     -> servicio_incidentes/controlador_incidentes.py  (ControladorIncidentes)
+# svcIncidentes      -> servicio_incidentes/servicio_gestion_incidentes.py (ServicioGestionIncidentes)
+# repositorio        -> servicio_incidentes/repositorio_incidentes.py (RepositorioIncidentes)
+# ctrlCasos          -> servicio_incidentes/controlador_casos.py (ControladorCasos)
+# svcCasos           -> servicio_incidentes/servicio_gestion_casos.py (ServicioGestionCasos)
+# repositorio (casos)-> servicio_incidentes/repositorio_casos.py (RepositorioCasos)
+# ctrlEstudiantes    -> servicio_incidentes/controlador_estudiantes.py (ControladorEstudiantes)
+# svcEstudiantes     -> servicio_incidentes/servicio_estudiantes.py (ServicioEstudiantes)
+# Fuente institucional (estudiantes) -> servicio_incidentes/adaptador_fuente_estudiantes.py
+
+# Simulado con print en main / servicios (sin contenedor separado en código)
+# Aplicación Web, Servidor de Contenido Estático, API Gateway
+# PostgreSQL         -> mensajes en Repositorio* al guardar/buscar
+# Fuente institucional -> AdaptadorFuenteEstudiantes + validación en alta de incidentes
+# Correo             -> línea simulada en ServicioGestionIncidentes
+# Supabase Storage   -> mención opcional en main (evidencia no implementada)
+# Node/Express       -> no aplica; el prototipo es Python
