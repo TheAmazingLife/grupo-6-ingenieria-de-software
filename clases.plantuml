@@ -1,0 +1,92 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+title Modelo de Dominio - Sistema de Convivencia Escolar
+
+class Usuario {
+- id_usuario: int
+- rut: string
+- nombre_completo: string
+- correo: string
+- rol: RolUsuario
+}
+
+class Estudiante {
+- id_estudiante: int
+- rut: string
+- nombre_completo: string
+- curso: string
+}
+
+class Incidente {
+- id_incidente: int
+- fecha_creacion: DateTime
+- gravedad: Gravedad
+- estado: EstadoIncidente
+- tipo: TipoAgresion
+- descripcion: string
+}
+
+class Detalle {
+- id_detalle: int
+- fecha: DateTime
+- medida_tomada: string
+- descripcion: string
+}
+
+class Caso {
+- id_caso: int
+- fecha_apertura: DateTime
+- estado: EstadoCaso
+}
+
+class Involucrado << (A, #FF7700) AssociationClass >> {
+- calidad: RolInvolucrado
+}
+
+enum RolUsuario {
+FUNCIONARIO
+ENCARGADO_CONVIVENCIA
+}
+
+enum Gravedad {
+LEVE
+GRAVE
+GRAVISIMA
+}
+
+enum EstadoIncidente {
+ABIERTO
+EN_SEGUIMIENTO
+CERRADO
+}
+
+enum EstadoCaso {
+ABIERTO
+EN_GESTION
+CERRADO
+}
+
+enum TipoAgresion {
+VERBAL
+FISICO
+CIBERBULLYING
+OTRO
+}
+
+enum RolInvolucrado {
+PARTICIPANTE
+TESTIGO
+}
+
+' Relaciones
+Usuario "1" -- "0..*" Incidente : registra >
+Usuario "1" -- "0..*" Caso : gestiona >
+Caso "0..1" -- "0..*" Incidente : agrupa >
+Incidente "1" *-- "0..*" Detalle : acciones de seguimiento >
+
+Incidente "0..*" -- "1..*" Estudiante
+(Incidente, Estudiante) .. Involucrado
+
+@enduml
